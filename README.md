@@ -2,14 +2,14 @@
 
 Reproducible analysis code for:
 
-> **Cross-frequency envelope covariance and temporal resolution in longitudinal N2 sleep EEG matching**
-> Huang Tan, Wenling Ao, Rifeng Lin, Qianzhen Li, Guangqiang Yin
-> *Medical & Biological Engineering & Computing* (2026 submission)
+> **Cross-frequency envelope covariance and temporal averaging in longitudinal N2 sleep EEG matching**  
+> Huang Tan, Wenling Ao, Yifei Ao, Rifeng Lin, Qianzhen Li, Guangqiang Yin  
+> *Medical & Biological Engineering & Computing* (target journal)
 
 The pipeline compares full covariance matrices against band-specific diagonal
 variances on the SPD manifold of six-band log-envelope features, and evaluates
 how temporal averaging (0.1–1.0 s) affects longitudinal subject identification
-from baseline to follow-up N2 sleep EEG, five years apart.
+from baseline to follow-up N2 sleep EEG, a median of 5.20 years apart in SHHS. Sleep Cassette provides an adjacent-night evaluation.
 
 ## Repository layout
 
@@ -29,7 +29,7 @@ code/
 ## Requirements
 
 - Python 3.13.9 (assertions enabled — do **not** run with `python -O`)
-- Pinned dependencies (see `requirements.txt`):
+- Pinned dependencies (see `code/requirements.txt`):
 
 ```
 numpy==2.3.5
@@ -42,7 +42,7 @@ xlrd==2.0.2
 
 ## Data availability
 
-The pipeline reads two public datasets that are **not redistributed here**:
+The pipeline reads two datasets with different access conditions:
 
 1. **SHHS** — [Sleep Heart Health Study recordings and visit data](https://sleepdata.org/datasets/shhs),
    available by application to the National Sleep Research Resource (NSRR).
@@ -91,7 +91,7 @@ single-threaded BLAS environments are set before launch.
 
 - The full pipeline was verified on Linux (Python 3.13.9, 2026-12): all
   23 stages completed without errors and every reported table was
-  cross-checked against the submitted manuscript.
+  cross-checked against the manuscript.
 - Exact bit-level agreement across BLAS implementations is **not** expected;
   integer/string columns match exactly and floating-point columns agree to
   `rtol=1e-6`.
