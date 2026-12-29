@@ -3,7 +3,7 @@
 Reproducible analysis code for:
 
 > **Cross-frequency envelope covariance and temporal averaging in longitudinal N2 sleep EEG matching**  
-> Huang Tan, Wenling Ao, Yifei Ao, Rifeng Lin, Qianzhen Li, Guangqiang Yin
+> Huang Tan, Wenling Ao, Rifeng Lin, Qianzhen Li, Guangqiang Yin
 
 The pipeline compares full covariance matrices against band-specific diagonal
 variances on the SPD manifold of six-band log-envelope features, and evaluates
