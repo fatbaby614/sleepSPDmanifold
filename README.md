@@ -106,7 +106,8 @@ in the completed run's code folder.
 | Manuscript item | Files under results/ |
 | --- | --- |
 | Fig. 1 | Study schematic drawn by n2_manuscript_figures.py |
-| Fig. 2 and Table 1 | n2_retrieval_curve.csv, n2_representation_summary.csv |
+| Fig. 2 | n2_retrieval_curve.csv, n2_representation_summary.csv |
+| Table 1 | n2_lead_duration_summary.csv (100 min, both leads and directions) |
 | Fig. 3 and Table S5 | n2_envelope_contrasts.csv, n2_four_band_contrasts.csv |
 | Fig. 4 and Table S2 | sleepedf_n2_summary.csv |
 | Fig. 5 and window comparisons | n2_window_summary.csv, sleepedf_windows.csv (new100 for the 20-draw mean) |
