@@ -39,11 +39,11 @@ def forest(name, labels, mean, low, high, limit):
         ax.set(ylim=(3.5,-.5),yticks=range(4),yticklabels=labels,xlim=(-3,max(high)*1.26),xlabel='Full minus diagonal rank-1 probability (pp)')
         save(fig,name)
         return
-    fig, ax = plt.subplots(figsize=(6.25, 2.45), layout="constrained")
+    fig, ax = plt.subplots(figsize=(5.95, 2.65), layout="constrained")
     ax.axvline(0, color="0.5", ls="--", lw=1)
     for i,(v,lo,hi) in enumerate(zip(mean,low,high)):
         ax.errorbar(v,i,xerr=[[v-lo],[hi-v]],fmt="o",capsize=3,color="#145974")
-        ax.text(limit[1],i,f"{v:.2f}  [{lo:.2f}, {hi:.2f}]",ha="right",va="center",fontsize=8)
+        ax.text(limit[1],i,f"{v:.2f}  [{lo:.2f}, {hi:.2f}]",ha="right",va="center",fontsize=9)
     ax.set(ylim=(len(labels)-0.5,-0.5),yticks=range(len(labels)),yticklabels=labels,
            xlim=limit,xlabel="Full minus diagonal rank-1 probability (percentage points)")
     ax.set_xticks(np.arange(0,max(high)+2,5 if max(high)<20 else 10))
@@ -118,7 +118,7 @@ def study_design():
 
 
 def sensitivity(tab, ticks, xlabel, name):
-    fig,axes=plt.subplots(1,2,figsize=(7.1,2.75),layout="constrained")
+    fig,axes=plt.subplots(1,2,figsize=(6.05,2.7),layout="constrained")
     x=np.arange(len(ticks))
     for col,label,color,marker in [('full_pct','Full covariance','#145974','o'),('diag_pct','Diagonal','#a1542d','s')]:
         axes[0].plot(x,tab[col],label=label,color=color,marker=marker,lw=1.5,ms=4)
@@ -143,35 +143,19 @@ def graphic():
     ax.set(xlim=(0,1),ylim=(0,1))
     ax.axis('off')
     ink,teal,gray='#17394a','#17708c','#4a6472'
-    # 标题与队列副标题
-    ax.text(.5,.948,'LONGITUDINAL N2 EEG',fontsize=6.3,weight='bold',color=ink,ha='center',va='center')
-    ax.text(.5,.890,'SHHS · 2,197 participants · 5.20-year follow-up',fontsize=3.6,color=gray,ha='center',va='center')
-    # 图标行：EEG 波形 → 六频带网格
-    ax.add_patch(FancyBboxPatch((.375,.818),.070,.042,boxstyle='round,pad=0.004,rounding_size=0.010',fc='none',ec=teal,lw=.8))
-    t=np.linspace(0,1,40)
-    ax.plot(.382+.056*t,.832+.010*np.sin(6*np.pi*t)+.006*np.cos(14*np.pi*t),color=teal,lw=.7)
-    ax.plot([.505,.505],[.826,.854],color=teal,lw=.9)
-    ax.add_patch(plt.Polygon([[.496,.833],[.514,.833],[.505,.817]],fc=teal,ec='none'))
-    for i in range(3):
-        for j in range(3):
-            ax.add_patch(Rectangle((.575+j*.020,.818+i*.014),.018,.012,fc='none',ec=teal,lw=.6))
-    ax.text(.5,.770,'Six-band envelope covariance',fontsize=3.8,color='#1a9cb0',ha='center',va='center')
-    ax.plot([.07,.93],[.722,.722],color='#d3dce0',lw=.8)
-    # 区块一：跨频对齐对照
-    ax.text(.07,.660,'CROSS-BAND ALIGNMENT',fontsize=5.4,weight='bold',color=ink,ha='left',va='center')
-    ax.text(.07,.596,'Aligned',fontsize=4.6,color=ink,ha='left',va='center')
-    ax.text(.93,.596,f'+{aligned:.2f} pp',fontsize=5.4,weight='bold',color=ink,ha='right',va='center')
-    ax.add_patch(Rectangle((.07,.550),.86,.016,fc=teal,ec='none'))
-    ax.text(.07,.494,'Shifted control',fontsize=4.6,color=ink,ha='left',va='center')
-    ax.text(.93,.494,f'+{shifted:.2f} pp',fontsize=5.4,weight='bold',color=ink,ha='right',va='center')
-    ax.plot([.07,.93],[.398,.398],color='#d3dce0',lw=.8)
-    # 区块二：时间平均
-    ax.text(.07,.334,'TEMPORAL AVERAGING',fontsize=5.4,weight='bold',color=ink,ha='left',va='center')
-    ax.text(.07,.266,'0.2 s',fontsize=4.6,color=ink,ha='left',va='center')
-    ax.text(.93,.266,f'{gain02:.2f} pp',fontsize=5.4,weight='bold',color=ink,ha='right',va='center')
-    ax.text(.07,.196,'1.0 s',fontsize=4.6,color=ink,ha='left',va='center')
-    ax.text(.93,.196,f'{gain10:.2f} pp',fontsize=5.4,weight='bold',color=ink,ha='right',va='center')
-    ax.text(.07,.118,'Covariance gain in SHHS',fontsize=3.4,color=gray,ha='left',va='center')
+    def label(x,y,text,size,bold=False,color=ink,align='center'):
+        ax.text(x,y,text,fontsize=size,weight='bold' if bold else 'normal',
+                color=color,ha=align,va='center')
+    label(.5,.942,'N2 EEG matching',7.8,True)
+    label(.5,.854,'SHHS  ·  2,197 people',6.4)
+    label(.5,.776,'Median interval 5.20 y',6.1)
+    label(.5,.663,'Covariance gain (pp)',6.8,True)
+    for y,name,value in [(.544,'Aligned',aligned),(.429,'Shifted',shifted),
+                         (.225,'0.2 s',gain02),(.107,'1.0 s',gain10)]:
+        label(.05,y,name,6.3,align='left')
+        ax.add_patch(Rectangle((.345,y-.022),.352*value/22,.044,fc=teal,ec='none'))
+        label(.96,y,f'{value:.2f}',6.7,True,teal,'right')
+    ax.plot([.05,.95],[.33,.33],color=gray,lw=.55)
     save(fig,'Graphical_Abstract_Tan')
 
 def cross_windows():
