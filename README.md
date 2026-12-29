@@ -3,8 +3,7 @@
 Reproducible analysis code for:
 
 > **Cross-frequency envelope covariance and temporal averaging in longitudinal N2 sleep EEG matching**  
-> Huang Tan, Wenling Ao, Yifei Ao, Rifeng Lin, Qianzhen Li, Guangqiang Yin  
-> *Medical & Biological Engineering & Computing* (target journal)
+> Huang Tan, Wenling Ao, Yifei Ao, Rifeng Lin, Qianzhen Li, Guangqiang Yin
 
 The pipeline compares full covariance matrices against band-specific diagonal
 variances on the SPD manifold of six-band log-envelope features, and evaluates
@@ -114,7 +113,7 @@ in the completed run's code folder.
 | Fig. 6 and Table S11 | long_controls_summary.csv, n2_window_summary.csv, n2_envelope_contrasts.csv |
 | Figs. S1–S3 | n2_lead_duration_summary.csv, n2_window_summary.csv, audit_n2_external.csv |
 | Sections S2 and S7, Table S12 | n2_gallery_summary.csv, audit_n2_retrieval.txt, sc_window_loo_summary.csv |
-| Graphical abstract | n2_window_summary.csv, n2_envelope_contrasts.csv |
+| Optional graphical abstract (additional output) | n2_window_summary.csv, n2_envelope_contrasts.csv |
 
 The primary SHHS comparison uses 0.2-second averaging. Other windows are
 exploratory. For Sleep Cassette, distinguish changes in full retrieval from
